@@ -1,0 +1,52 @@
+syntax = "proto3";
+package task;
+option go_package = "github.com/AbdulkaevTimur/ProtobufProject/project-protos/proto/task";
+
+message Task {
+  string id     = 1;
+  string title  = 2;
+  bool is_done = 3;
+  string userId = 4;
+}
+
+message CreateTaskRequest {
+  string title  = 1;
+  string userId = 2;
+}
+message CreateTaskResponse {
+  Task task = 1;
+}
+
+message GetTaskRequest {
+  string id = 1;
+}
+message GetTaskResponse {
+  Task task = 1;
+}
+
+message UpdateTaskRequest {
+  string id    = 1;
+  string title = 2;
+  bool is_done = 3;
+}
+message UpdateTaskResponse {
+  Task task = 1;
+}
+
+message DeleteTaskRequest {
+  string id = 1;
+}
+message DeleteTaskResponse {}
+
+message ListTasksRequest {}
+message ListTasksResponse {
+  repeated Task tasks = 1;
+}
+
+service TaskService {
+  rpc CreateTask (CreateTaskRequest) returns (CreateTaskResponse);
+  rpc GetTask    (GetTaskRequest)    returns (GetTaskResponse);
+  rpc UpdateTask (UpdateTaskRequest) returns (UpdateTaskResponse);
+  rpc DeleteTask (DeleteTaskRequest) returns (DeleteTaskResponse);
+  rpc ListTasks  (ListTasksRequest)  returns (ListTasksResponse);
+}

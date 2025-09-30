@@ -1,0 +1,62 @@
+syntax = "proto3";
+package user;
+option go_package = "github.com/AbdulkaevTimur/ProtobufProject/project-protos/proto/user";
+
+import "proto/task.proto";
+
+message User {
+  string id       = 1;
+  string email    = 2;
+  string password = 3;
+  repeated task.Task tasks = 4;
+}
+
+message CreateUserRequest {
+  string email    = 1;
+  string password = 2;
+}
+message CreateUserResponse {
+  User user = 1;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+message GetUserResponse {
+  User user = 1;
+}
+
+message UpdateUserRequest {
+  string id       = 1;
+  string email    = 2;
+  string password = 3;
+}
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message DeleteUserRequest {
+  string id = 1;
+}
+message DeleteUserResponse {}
+
+message ListUsersRequest {}
+message ListUsersResponse {
+  repeated User users = 1;
+}
+
+message GetUserTasksRequest {
+  string userId = 1;
+}
+message GetUserTasksResponse {
+  repeated task.Task tasks = 1;
+}
+
+service UserService {
+  rpc CreateUser    (CreateUserRequest)    returns (CreateUserResponse);
+  rpc GetUser       (GetUserRequest)       returns (GetUserResponse);
+  rpc UpdateUser    (UpdateUserRequest)    returns (UpdateUserResponse);
+  rpc DeleteUser    (DeleteUserRequest)    returns (DeleteUserResponse);
+  rpc ListUsers     (ListUsersRequest)     returns (ListUsersResponse);
+  rpc GetUserTasks  (GetUserTasksRequest)  returns (GetUserTasksResponse);
+}
